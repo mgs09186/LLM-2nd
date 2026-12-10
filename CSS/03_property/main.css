@@ -1,0 +1,41 @@
+.box .font-demo-serif {
+    font-family: serif;
+}
+.box .font-demo-mono {
+    font-family: monospace;
+}
+.font-demo-size-16 {
+    font-size: 16px;
+}
+.font-demo-size-32 {
+    font-size: 32px;
+}
+.font-demo-parent {
+    font-size: 20px;
+}
+.font-demo-px {
+    font-size: 20px;
+}
+.font-demo-em {
+    font-size: 2em;
+}
+.font-demo-rem {
+    font-size: 2rem;
+}
+.font-demo-weight-normal {
+    font-weight: normal;
+}
+.font-demo-weight-bold {
+    font-weight: bold;
+}
+.font-demo-weight-400 {
+    font-weight: 400;
+}
+.font-demo-weight-700 {
+    font-weight: 700;
+}
+.font-demo-lineheight {
+    font-size: 16px;
+    line-height: 4;
+    font-family: serif;
+}
