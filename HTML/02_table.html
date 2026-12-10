@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>표</title>
+</head>
+<body>
+    <h1>테이블 기초</h1>
+    <p>table 안에 tr(행)을 만들고, tr 안에 th(제목 칸) 또는 td(일반 칸)을 작성한다.</p>
+
+    <table border="1">
+        <tr>
+            <th>이름</th>
+            <th>나이</th>
+        </tr>
+        <tr>
+            <td>홍길동</td>
+            <td>25</td>
+        </tr>
+        <tr>
+            <td>김철수</td>
+            <td>25</td>
+        </tr>
+    </table>
+
+    <!-- 셀 병합 -->
+    <table border="1">
+        <tr>
+            <th colspan="2">이름</th>
+            <th>나이</th>
+        </tr>
+        <tr>
+            <td>홍</td>
+            <td>길동</td>
+            <td rowspan="2">25</td>
+        </tr>
+        <tr>
+            <td>김</td>
+            <td>철수</td>
+        </tr>
+    </table>
+    <p>colspan은 가로 셀 병합, rowspan은 세로 셀 병합</p>
+    <p>border 속성은 테두리 생성</p>
+</body>
+</html>

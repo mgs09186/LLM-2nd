@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=>, initial-scale=1.0">
+    <style>
+        /* 일치 선택자 : 두가지 이상의 선택자를 동시에 만족 */
+        span.orange {
+            color:red;
+        }
+        /* 자식 선태자 : 직계 자식 요소만 선택 */
+        ul > .orange {
+            color:orange;
+        }
+        /* 후손 선택자 : 후손 중 해당하는 모든 요소 선택 */
+        div .orange {
+            background-color: yellow;
+        }
+        /* 인접 형제 선택자 : 바로 다음에 위치한 형제만 선택 */
+        li + .orange {
+            font-size: larger;
+        }
+        /* 일반 형제 선택자 : 다음에 오는 모든 형제 선택 */
+        .orange ~ li {
+            color:aquamarine;
+        }
+    </style>
+    <title>복합 선택자</title>
+</head>
+<body>
+    <div>
+        <ul>
+            <li>사과</li>
+            <li>딸기</li>
+            <li id="orange" class="orange">오렌지</li>
+            <li>망고</li>
+            <li>포도</li>
+        </ul>
+    
+        <div>당근</div>
+        <p>토마토</p>
+        <span class="orange">오렌지</span>
+    </div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>온라인 문의 입력 화면</title>
+</head>
+<body>
+    <form>
+        <fieldset>
+            <legend>문의 입력</legend>
+            <label>
+            문의 유형 선택
+            <select name="question" id="q" required>
+                <option value="" selected disabled>
+                    -- 유형을 선택하세요 --
+                </option>
+                <option value="a1">
+                    돈
+                </option>
+                <option value="a2">
+                    숙소
+                </option>
+                <option value="a3">
+                    기타
+                </option>
+            </select>
+            </label>
+        </fieldset>
+        <fieldset>
+            <legend>심각도 선택</legend>
+            <label for="s">
+            <input type="radio" id="s" name="level" value="small" required>
+            작은 문제
+            </label>
+            <label for="m">
+            <input type="radio" id="m" name="level" value="medium">
+            중간 문제
+            </label>
+            <label for="b">
+            <input type="radio" id="b" name="level" value="big">
+            큰 문제
+            </label>
+        </fieldset>
+        <fieldset>
+            <legend>문의 내용 입력</legend>
+            <p>
+            <label for="detail">문의 내용</label>
+            <textarea id="detail" name="detail" rows="6" required></textarea>
+            </p>
+            <p>
+            <label>
+            발생 날짜
+            <input type="date" name="date" required>
+            </label>
+            </p>
+            <p>
+            <label for="attach">첨부파일</label>
+            <input id="attach" type="file" name="attach" accept=".pdf,image/*">
+            </p>
+        </fieldset>
+        <p>
+            <button type="submit">제출</button>
+            <button type="reset">초기화</button>
+        </p>
+    </form>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 입력 화면</title>
+</head>
+<body>
+    <h1>회원가입</h1>
+    <form method="post" action="/">
+        <h4>기본 정보 입력</h4>
+        <p>
+            <label for="uname">이름</label>
+            <input type="text" id="uname" name="name"  required>
+        </p>
+        <p>
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+            <label for="pw">비밀번호</label>
+            <input type="password" id="pw" name="pw"  required>
+        </p>
+        <p>
+            <label for="born">생년월일</label>
+            <input type="date" id="born" name="bdate"  required>
+        </p>
+        <hr>
+        <h4>소속</h4>
+        <p>
+            <label>
+            소속 부서 선택
+            <select name="dept" id="dept" required>
+                <option value="" selected disabled>
+                    -- 선택하세요 --
+                </option>
+                <option value="d1">
+                    운영 부서
+                </option>
+                <option value="d2">
+                    기술 부서
+                </option>
+                <option value="d3">
+                    기획 부서
+                </option>
+            </select>
+            </label>
+        </p>
+        <hr>
+        <h4>역할</h4>
+        <p>
+            <label>
+                <input type="radio" name="role" value="admin" required>
+                관리자
+            </label>
+            <label>
+                <input type="radio" name="role" value="staff" required>
+                직원
+            </label>
+            <label>
+                <input type="radio" name="role" value="guest" required>
+                방문자
+            </label>
+        </p>
+        <hr>
+        <h4>관심 기능 (중복 선택 가능)</h4>
+        <p>
+            <input type="checkbox" id="LLM" name="interest" value="LLM">
+            <label for="LLM">LLM</label>
+            <input type="checkbox" id="Vision" name="interest" value="vision">
+            <label for="Vision">Vision</label>
+            <input type="checkbox" id="etc" name="interest" value="etc">
+            <label for="etc">etc</label>
+        </p>
+        <hr>
+        <h4>비고</h4>
+        <p>
+            <label for="memo">비고
+            <textarea name="memo" id="memo" rows="4"></textarea>
+            </label>
+        </p>
+        <hr>
+        <h4>버튼</h4>
+        <p>
+            <button type="submit">등록</button>
+            <button type="reset">초기화</button>
+        </p>
+    </form>
+    
+</body>
+</html>

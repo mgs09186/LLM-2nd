@@ -1,0 +1,9 @@
+@import url(imported.css);
+p {
+    background-color: red;
+    color: white;
+}
+h3 {
+    background-color: purple;
+    color: white;
+}
