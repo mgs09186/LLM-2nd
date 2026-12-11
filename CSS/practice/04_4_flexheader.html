@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        header {
+            background-color: rgb(4, 50, 87);
+            color: white;
+            display: flex;
+            padding: 10px;
+            margin: 20px;
+            border-radius: 5px;
+        }
+        .h1 {
+            justify-content: space-between;
+        }
+        .h2 {
+            justify-content: space-between;
+        }
+        .h3 {
+            justify-content: space-between;
+        }
+        .h4 {
+            justify-content: space-between;
+        }
+        .h4-1 {
+            display: flex;
+            gap: 5px;
+        }
+    </style>
+    <title>실습4: 헤더 레이아웃 만들기</title>
+</head>
+<body>
+    <header class="h1">
+        <strong> LOGO </strong>
+        <nav>
+            <span> MENU1 </span><span> MENU2 </span><span> MENU3 </span>
+        </nav>
+    </header>
+    <header class="h2">
+        <span> MENU1 </span><span> MENU2 </span><span> MENU3 </span>
+    </header>
+    
+    <header class="h3">
+        <strong> LOGO </strong>
+        <nav>
+            <span> MENU1 </span><span> MENU2 </span><span> MENU3 </span>
+        </nav>
+        <span> LOGIN </span>
+    </header>
+    
+    <header class="h4">
+        <div class="h4-1">
+        <strong> LOGO </strong>
+        <nav>
+            <span> MENU1 </span><span> MENU2 </span><span> MENU3 </span>
+        </nav>
+        </div>
+        <nav><span> LOGIN </span><span> SIGNUP </span></nav>
+    </header>
+    
+</body>
+</html>
