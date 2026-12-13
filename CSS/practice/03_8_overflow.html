@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습8 : overflow 말줄임 스크롤</title>
+    <style>
+        div {
+            border: 1px solid;
+            width : 200px;
+        }
+        .caseA {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        /* .caseAchat {
+            height: 100px;
+            white-space: wrap;
+            overflow: scroll;
+            text-overflow: ellipsis;s
+        } */
+        .caseAchat {
+            height: 100px;
+            overflow-y:auto;
+        }
+        .caseB {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .caseBchat {
+            height: 50px;
+            overflow: auto;
+        }
+    </style>
+</head>
+<body>
+    <h2>케이스 A : 설비 이름 말줄임 + 대화 목록 스크롤 영역 만들기</h2>
+    <div class="caseA">설비 이름 말줄입 + 대화 목록 스크롤 영역 만들기 설비팩토리 채팅방 아래쪽에서 내용 확인할 수 있습니다</div>
+    <div class="caseAchat"><span>안녕하세요</span><br><span>네 안녕하세요</span><br><span>어디서 오셨나요</span><br><span>저는 서울에서 왔습니다</span><br><span>아 그러시군요 저는 부산에서 왔습니다 해운대는 좋은 곳이지요 해운대의 바닷가는 아름답습니다. 멀리까지 볼 수 있으면 잘 보면 대마도도 보이거든요.</span><br><span>아 그렇습니까? 제가 눈이 안좋나보네요 저는 잘 보이지는 않더라고요</span><br><span>대마도는 조선시대때에 정벌된 적이 있었습니다. 하지만 일제강점기 이후 일본의 영토가 되어버렸죠 그 이유는 실질적으로 일본의 영주를 두고 계속 지배해왔기 때문입니다.</span></div>
+
+    <h2>케이스 B : 공지 제목 말줄임 + 내용 스크롤 박스</h2>
+    <div class="caseB">공지사항 아래 내용을 통해 확인할 수 있습니다 스크롤해보세요</div>
+    <div class="caseBchat">공지사항입니다. 오늘부터 저희 설비 팩토리는 직원 수 감축을 진행할 예정입니다. 2000명의 직원들 중 1000명만 남을 예정입니다.</div>
+</body>
+</html>

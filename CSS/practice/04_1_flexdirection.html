@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .container {
+            border : 5px solid black;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            /* flex-direction: row; */
+            /* justify-content: flex-end; */
+            /* flex-direction: row-reverse; */
+            flex-direction: column;
+            
+        }
+        .container div {
+            width: 100px;
+            height: 100px;
+        }
+        .item1 {
+            border : 5px solid red;   
+        }
+        .item2 {
+            border : 5px solid blue; 
+        }
+        .item3 {
+            border : 5px solid green;
+        }
+
+    </style>
+    <title>실습1: flex direction</title>
+</head>
+<body>
+    <div class="container">
+        <div class="item1">1</div>
+        <div class="item2">2</div>
+        <div class="item3">3</div>
+    </div>
+    
+</body>
+</html>
