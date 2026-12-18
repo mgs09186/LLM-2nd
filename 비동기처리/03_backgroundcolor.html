@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function changeColor(color) {
+    return new Promise(function (done) {
+        setTimeout(function () {
+            document.body.style.backgroundColor = color;
+            done();           
+        }, 1000);
+    });
+}
+
+changeColor("red")
+    .then(function () {
+        return changeColor("orange");
+    })
+    .then(function () {
+        return changeColor("yellow");
+    })
+    .then(function () {
+        return changeColor("green");
+    })
+    .then(function () {
+        return changeColor("blue");
+    })
+    </script>
+</body>
+</html>

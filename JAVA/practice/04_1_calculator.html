@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습1 : 계산기 만들기</title>
+</head>
+<body>
+    값1 : <input type="text" id="value1"><br>
+    값2 : <input type="text" id="value2"><br>
+    연산자 : <input type="text" id="calc"><br>
+    결과 : <input type="text" id="result" readonly><br><br>
+    <button id="calcbutton">계산하기</button><button id="resetbutton">초기화</button>
+    <script>
+        const v1 = document.getElementById("value1");
+        const v2 = document.getElementById("value2");
+        const calc = document.getElementById("calc");
+        const result = document.getElementById("result");
+
+        document.getElementById("calcbutton").addEventListener("click", ()=>{
+            const value1 = Number(v1.value);
+            const value2 = Number(v2.value);
+            const cv = calc.value;
+            let out = "";
+            if (cv === "+") {
+                out = value1 + value2;
+            }
+            else if (cv === "-") {
+                out = value1 - value2;
+            }
+            else if (cv === "*") {
+                out = value1 * value2;
+            }
+            else if (cv === "/") {
+                if (value2 === 0) {
+                    out = "infinity"
+                }
+                else {
+                    out = value1 / value2
+                }
+            }
+            else {
+                out = "연산자를 + - * / 중으로 입력하세요"
+            }
+            result.value = out;
+        })
+        
+
+        document.getElementById("resetbutton").addEventListener("click", () => {
+            [v1.value, v2.value, calc.value, result.value] = ["", "", "", ""]
+        })
+        
+    </script>
+</body>
+</html>

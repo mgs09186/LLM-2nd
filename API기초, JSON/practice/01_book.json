@@ -1,0 +1,9 @@
+{
+    "case": "case1",
+    "name": "도서관",
+    "data": {
+        "documents": "이방인",
+        "types": "소설",
+        "author": "알베르 카뮈"
+    }
+}

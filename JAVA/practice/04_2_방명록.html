@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        table {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+        }
+    </style>
+    <title>실습2 : 방명록 만들기</title>
+</head>
+<body>
+    <div>
+        <span>방명록입니다.</span><br>
+        작성자 <input type="text" id="name"><br>
+        내용 <input type="text" id="content"><br><br>
+        <button id="bt">작성</button><br><br>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>작성자</th>
+                    <th>내용</th>
+                    <th>작성일</th>
+                </tr>
+            </thead>
+            <tbody id="list">
+
+            </tbody>
+            
+        </table>
+        <script>
+            const person = document.getElementById("name");
+            const ct = document.getElementById("content");
+            let num = 0 ;
+
+            document.getElementById("bt").addEventListener("click", ()=>{
+                if (!person.value || !ct.value) {alert("작성자와 내용을 모두 입력하세요");
+                    return;}
+                
+                num += 1;
+                const now = new Date();
+                const newdate = `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()} ${now.getHours()}:${now.getMinutes()}`
+                const p = person.value;
+                const c = ct.value;
+                let tr = document.createElement("tr")
+                for (const i of [num, p, c, newdate]) {
+                    const td = document.createElement("td");
+                    td.textContent = i;
+                    tr.append(td)
+                };
+                document.getElementById("list").append(tr);
+                [person.value, ct.value] = ["",""];
+            })
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06 실습1 로딩 스피너</title>
+    <style>
+        body { font-family: sans-serif; padding: 30px; }
+        .row { display: flex; gap: 40px; align-items: center; margin-bottom: 40px; }
+
+        /* Step 1: 한 바퀴 회전 */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== 케이스 A-1: 기본 스피너 ===== */
+        /* 회색 원 테두리 중 위쪽만 파란색 → 돌리면 파란 부분이 빙글빙글 */
+        .spinner {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid #e0e0e0;
+            border-top-color: #2563eb;
+            animation: spin 0.8s linear infinite;   /* Step 2 */
+        }
+
+        /* ===== 케이스 A-2: 이중 링 ===== */
+        /* 바깥 링은 시계 방향, 안쪽 링(::after)은 반대 방향 */
+        .double {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: #2563eb;
+            border-bottom-color: #2563eb;
+            animation: spin 1s linear infinite;
+        }
+        .double::after {
+            content: "";
+            position: absolute;
+            top: 6px; right: 6px; bottom: 6px; left: 6px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-left-color: #93c5fd;
+            border-right-color: #93c5fd;
+            animation: spin 0.6s linear infinite reverse;  /* reverse = 반대로 회전 */
+        }
+
+        /* ===== 케이스 A-3: 펄스 ===== */
+        /* 회전이 아니라 커지면서 흐려지기를 반복 */
+        @keyframes pulse {
+            0%   { transform: scale(0.6); opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .pulse {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #2563eb;
+            animation: pulse 1s ease-out infinite;
+        }
+
+        /* ===== 케이스 B: AI 응답 대기 박스 ===== */
+        .ai-wait {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            background-color: #f9fafb;
+            color: #374151;
+        }
+        .ai-wait .spinner {
+            width: 20px;
+            height: 20px;
+            border-width: 2px;
+        }
+
+        /* 체크포인트: 사용자가 OS에서 '동작 줄이기'를 켰으면 애니메이션 멈춤 */
+        @media (prefers-reduced-motion: reduce) {
+            .spinner, .double, .double::after, .pulse {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>케이스 A: 원형 스피너 3종</h2>
+    <div class="row">
+        <div class="spinner"></div>
+        <div class="double"></div>
+        <div class="pulse"></div>
+    </div>
+
+    <h2>케이스 B: AI 응답 대기 박스</h2>
+    <div class="ai-wait">
+        <div class="spinner"></div>
+        <span>AI가 답변을 생성하고 있어요...</span>
+    </div>
+</body>
+</html>
